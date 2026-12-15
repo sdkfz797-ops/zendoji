@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>質問箱(ご相談・ご予約)|普光山 善導寺</title>
+    <meta name="description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選んでお送りいただけます。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="普光山 善導寺">
+    <meta property="og:title" content="質問箱(ご相談・ご予約)|普光山 善導寺">
+    <meta property="og:description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選んでお送りいただけます。">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://sdkfz797-ops.github.io/zendoji/contact.html">
+    <meta property="og:image" content="https://sdkfz797-ops.github.io/zendoji/images/ogp.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://sdkfz797-ops.github.io/zendoji/contact.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="sect">浄土宗 普光山</p>
+      <p class="site-name"><a href="index.html">善導寺</a></p>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="about.html">お寺の紹介</a></li>
+          <li><a href="events.html">年中行事</a></li>
+          <li><a href="memorial.html">法事・ご供養</a></li>
+          <li><a href="access.html">アクセス</a></li>
+          <li><a href="contact.html" aria-current="page">質問箱</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title">質問箱</h1>
+      <p>法事・ご供養のご相談、行事についてのご質問などを、こちらからお送りいただけます。ご希望の日は、カレンダーから選べます。</p>
+
+      <div class="notice">
+        <p><strong>お急ぎの方、ご葬儀のご連絡は、お電話でお願いいたします。</strong></p>
+        <p class="tel-button"><a href="tel:0279682339">電話をかける 0279-68-2339</a></p>
+      </div>
+
+      <form id="toiawase" class="form" action="https://formspree.io/f/FORM_ID" method="POST">
+        <p class="form-guide"><span class="req">必須</span> の項目は、かならずご記入ください。</p>
+
+        <fieldset>
+          <legend>ご用件 <span class="req">必須</span></legend>
+          <label class="choice"><input type="radio" name="ご用件" value="法事・ご供養のご相談" required> 法事・ご供養のご相談</label>
+          <label class="choice"><input type="radio" name="ご用件" value="遺品供養(お焚き上げ)"> 遺品供養(お焚き上げ)</label>
+          <label class="choice"><input type="radio" name="ご用件" value="行事について"> 行事について</label>
+          <label class="choice"><input type="radio" name="ご用件" value="お参り・見学"> お参り・見学</label>
+          <label class="choice"><input type="radio" name="ご用件" value="その他"> その他</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>ご希望の日</legend>
+          <p class="hint">法事やお参りなど、日にちのご希望があればお選びください。ないときは空けたままで大丈夫です。</p>
+
+          <div class="date-row">
+            <label for="kibou1">第1希望</label>
+            <input type="date" id="kibou1" name="第1希望の日" class="date-input">
+            <p class="date-label" id="kibou1-label" aria-live="polite"></p>
+            <select name="第1希望の時間" aria-label="第1希望の時間">
+              <option value="どちらでも">時間:どちらでも</option>
+              <option value="午前">時間:午前</option>
+              <option value="午後">時間:午後</option>
+            </select>
+          </div>
+
+          <div class="date-row">
+            <label for="kibou2">第2希望</label>
+            <input type="date" id="kibou2" name="第2希望の日" class="date-input">
+            <p class="date-label" id="kibou2-label" aria-live="polite"></p>
+            <select name="第2希望の時間" aria-label="第2希望の時間">
+              <option value="どちらでも">時間:どちらでも</option>
+              <option value="午前">時間:午前</option>
+              <option value="午後">時間:午後</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="naiyou">ご要望・ご質問 <span class="req">必須</span></label>
+          <p class="hint" id="naiyou-hint">例:「父の三回忌をお願いしたいです。参列は10名ほどです。」</p>
+          <textarea id="naiyou" name="ご要望・ご質問" rows="6" required aria-describedby="naiyou-hint"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="namae">お名前 <span class="req">必須</span></label>
+          <input type="text" id="namae" name="お名前" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="denwa">電話番号 <span class="req">必須</span></label>
+          <input type="tel" id="denwa" name="電話番号" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="mail">メールアドレス</label>
+          <input type="email" id="mail" name="email" autocomplete="email">
+        </div>
+
+        <fieldset>
+          <legend>お返事の方法</legend>
+          <label class="choice"><input type="radio" name="お返事の方法" value="電話" checked> 電話</label>
+          <label class="choice"><input type="radio" name="お返事の方法" value="メール"> メール</label>
+        </fieldset>
+
+        <div class="privacy">
+          <p>お送りいただいたお名前・ご連絡先は、お問い合わせへのお返事のためだけに使い、ほかの目的には使いません。</p>
+          <label class="choice"><input type="checkbox" name="個人情報の取り扱い" value="同意する" required> 上記に同意します <span class="req">必須</span></label>
+        </div>
+
+        <button type="submit" class="submit">この内容で送る</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-name">浄土宗 普光山 無量寿院 善導寺</p>
+      <p>〒377-0801 群馬県吾妻郡東吾妻町大字原町1084番地</p>
+      <p>電話 <a href="tel:0279682339">0279-68-2339</a></p>
+      <p class="copyright"><small>&copy; 2026 善導寺</small></p>
+    </footer>
+    <script>
+    (function () {
+      // カレンダーで、今日より前の日を選べないようにする
+      var today = new Date();
+      var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      var youbi = ['日', '月', '火', '水', '木', '金', '土'];
+      document.querySelectorAll('.date-input').forEach(function (input) {
+        input.min = iso;
+        // 選んだ日を「12月20日(日)」のように分かりやすく表示する
+        input.addEventListener('change', function () {
+          var label = document.getElementById(input.id + '-label');
+          if (!input.value) { label.textContent = ''; return; }
+          var d = new Date(input.value + 'T00:00:00');
+          label.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日(' + youbi[d.getDay()] + ')';
+        });
+      });
+
+      // 送信:画面を移動せずに送り、結果をその場で表示する
+      var form = document.getElementById('toiawase');
+      var formStatus = document.getElementById('form-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.action.indexOf('FORM_ID') !== -1) {
+          formStatus.textContent = 'ただいま準備中です。お手数ですが、お電話でお問い合わせください。';
+          return;
+        }
+        formStatus.textContent = '送信しています…';
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+          .then(function (res) {
+            if (res.ok) {
+              form.reset();
+              document.querySelectorAll('.date-label').forEach(function (l) { l.textContent = ''; });
+              formStatus.textContent = '送信しました。ありがとうございます。数日以内にお返事いたします。';
+            } else {
+              formStatus.textContent = '送信できませんでした。お手数ですが、お電話でお問い合わせください。';
+            }
+          })
+          .catch(function () {
+            formStatus.textContent = '送信できませんでした。お手数ですが、お電話でお問い合わせください。';
+          });
+      });
+    })();
+    </script>
+  </body>
+</html>
