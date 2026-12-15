@@ -657,3 +657,13 @@ h3 {
 .tl-text {
   display: block;
 }
+
+/* メールで直接送る */
+.mail-address {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.mail-address a {
+  display: inline-block;
+  padding: 10px 0;
+}

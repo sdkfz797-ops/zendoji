@@ -2,14 +2,14 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>質問箱(ご相談・ご予約)|普光山 善導寺</title>
-    <meta name="description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選んでお送りいただけます。">
+    <meta name="description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選び、メールでお送りいただけます。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="普光山 善導寺">
     <meta property="og:title" content="質問箱(ご相談・ご予約)|普光山 善導寺">
-    <meta property="og:description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選んでお送りいただけます。">
+    <meta property="og:description" content="善導寺への法事・ご供養のご相談やご質問を受け付けています。ご希望の日をカレンダーから選び、メールでお送りいただけます。">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:url" content="https://sdkfz797-ops.github.io/zendoji/contact.html">
     <meta property="og:image" content="https://sdkfz797-ops.github.io/zendoji/images/ogp.jpg">
@@ -39,14 +39,14 @@
 
     <main>
       <h1 class="page-title">質問箱</h1>
-      <p>法事・ご供養のご相談、行事についてのご質問などを、こちらからお送りいただけます。ご希望の日は、カレンダーから選べます。</p>
+      <p>法事・ご供養のご相談、行事についてのご質問などを、メールでお送りいただけます。下の欄にご記入いただくと、内容が入った状態でメールアプリが開きます。ご希望の日は、カレンダーから選べます。</p>
 
       <div class="notice">
         <p><strong>お急ぎの方、ご葬儀のご連絡は、お電話でお願いいたします。</strong></p>
         <p class="tel-button"><a href="tel:0279682339">電話をかける 0279-68-2339</a></p>
       </div>
 
-      <form id="toiawase" class="form" action="https://formspree.io/f/FORM_ID" method="POST">
+      <form id="toiawase" class="form">
         <p class="form-guide"><span class="req">必須</span> の項目は、かならずご記入ください。</p>
 
         <fieldset>
@@ -117,9 +117,15 @@
           <label class="choice"><input type="checkbox" name="個人情報の取り扱い" value="同意する" required> 上記に同意します <span class="req">必須</span></label>
         </div>
 
-        <button type="submit" class="submit">この内容で送る</button>
+        <button type="submit" class="submit">メールアプリで送る</button>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
+
+      <section class="block mail-direct">
+        <h2>メールで直接送る</h2>
+        <p>メールアプリが開かないときは、次のアドレスあてにお送りください。</p>
+        <p class="mail-address" id="mail-address">(表示には JavaScript が必要です。お電話でもお問い合わせいただけます)</p>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -145,29 +151,48 @@
         });
       });
 
-      // 送信:画面を移動せずに送り、結果をその場で表示する
+      // メールアドレス(迷惑メール対策として、部品に分けてから組み立てる)
+      var addr = ['kxiaolin161', 'gmail.com'].join('@');
+      var box = document.getElementById('mail-address');
+      box.textContent = '';
+      var link = document.createElement('a');
+      link.href = 'mailto:' + addr;
+      link.textContent = addr;
+      box.appendChild(link);
+
+      // 送信:記入内容をメールの本文にして、メールアプリを開く
       var form = document.getElementById('toiawase');
       var formStatus = document.getElementById('form-status');
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (form.action.indexOf('FORM_ID') !== -1) {
-          formStatus.textContent = 'ただいま準備中です。お手数ですが、お電話でお問い合わせください。';
-          return;
-        }
-        formStatus.textContent = '送信しています…';
-        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-          .then(function (res) {
-            if (res.ok) {
-              form.reset();
-              document.querySelectorAll('.date-label').forEach(function (l) { l.textContent = ''; });
-              formStatus.textContent = '送信しました。ありがとうございます。数日以内にお返事いたします。';
-            } else {
-              formStatus.textContent = '送信できませんでした。お手数ですが、お電話でお問い合わせください。';
-            }
-          })
-          .catch(function () {
-            formStatus.textContent = '送信できませんでした。お手数ですが、お電話でお問い合わせください。';
-          });
+        var get = function (name) {
+          var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]:not([type=radio])');
+          return el && el.value ? el.value : '(なし)';
+        };
+        var day = function (n) {
+          var v = document.getElementById('kibou' + n).value;
+          if (!v) return '(なし)';
+          var time = form.querySelector('select[name="第' + n + '希望の時間"]');
+          return document.getElementById('kibou' + n + '-label').textContent + (time ? ' ' + time.value : '');
+        };
+        var youken = get('ご用件');
+        var body = [
+          '善導寺 質問箱より',
+          '',
+          '■ ご用件:' + youken,
+          '■ 第1希望の日:' + day(1),
+          '■ 第2希望の日:' + day(2),
+          '■ ご要望・ご質問:',
+          get('ご要望・ご質問'),
+          '',
+          '■ お名前:' + get('お名前'),
+          '■ 電話番号:' + get('電話番号'),
+          '■ メールアドレス:' + get('email'),
+          '■ お返事の方法:' + get('お返事の方法')
+        ].join('\n');
+        var subject = '【善導寺 質問箱】' + youken;
+        window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        formStatus.textContent = 'メールアプリを開きました。内容を確かめて、送信ボタンを押してください。開かないときは、下のアドレスあてにお送りください。';
       });
     })();
     </script>
