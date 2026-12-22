@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://sdkfz797-ops.github.io/zendoji/sitemap.xml
